@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.5rem;
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 215 65% 25%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 215 65% 25%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(214.3 31.8% 91.4%);
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 font-heebo;
+  }
+}
+
+/* RTL utilities */
+[dir="rtl"] .sidebar-nav-item {
+  @apply flex-row-reverse;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Urgency badge colors */
+.urgency-critical {
+  @apply bg-red-100 text-red-700 border border-red-200;
+}
+.urgency-urgent {
+  @apply bg-orange-100 text-orange-700 border border-orange-200;
+}
+.urgency-routine {
+  @apply bg-blue-100 text-blue-700 border border-blue-200;
+}
+
+/* Chat bubbles */
+.chat-user {
+  @apply bg-brand-blue text-white rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl ml-12;
+}
+.chat-assistant {
+  @apply bg-white border border-gray-200 text-gray-800 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl mr-12 shadow-sm;
+}

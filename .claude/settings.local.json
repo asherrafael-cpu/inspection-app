@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(where npm:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where npx:*)",
+      "Bash(where node:*)",
+      "Bash(dir \"C:\\\\Users\\\\ASHER\\\\CLAUDE SAAS NLP\\\\node_modules\\\\.bin\\\\next*\")"
+    ]
+  }
+}

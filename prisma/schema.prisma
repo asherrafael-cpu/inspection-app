@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Building {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  city      String
+  floors    Int?
+  units     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reports           InspectionReport[]
+  readings          MaintenanceReading[]
+  maintenanceAlerts MaintenanceAlert[]
+  quoteAnalyses     QuoteAnalysis[]
+  chatConversations ChatConversation[]
+}
+
+model InspectionReport {
+  id            String       @id @default(cuid())
+  buildingId    String
+  building      Building     @relation(fields: [buildingId], references: [id])
+  inspectorName String
+  reportDate    DateTime     @default(now())
+  rawNotes      String?
+  reportJson    String
+  status        ReportStatus @default(DRAFT)
+  createdAt     DateTime     @default(now())
+
+  defects InspectionDefect[]
+}
+
+enum ReportStatus {
+  DRAFT
+  FINALIZED
+}
+
+model InspectionDefect {
+  id                String           @id @default(cuid())
+  reportId          String
+  report            InspectionReport @relation(fields: [reportId], references: [id])
+  location          String
+  description       String
+  urgency           UrgencyLevel
+  recommendedAction String?
+  estimatedCost     Float?
+  resolvedAt        DateTime?
+  createdAt         DateTime         @default(now())
+}
+
+enum UrgencyLevel {
+  CRITICAL
+  URGENT
+  ROUTINE
+}
+
+model QuoteAnalysis {
+  id                  String          @id @default(cuid())
+  buildingId          String
+  building            Building        @relation(fields: [buildingId], references: [id])
+  serviceCategory     ServiceCategory
+  supplierName        String?
+  quotedAmount        Float
+  marketMin           Float
+  marketMax           Float
+  marketAverage       Float
+  verdict             PriceVerdict
+  percentageDeviation Float
+  claudeExplanation   String
+  analysisDate        DateTime        @default(now())
+}
+
+enum ServiceCategory {
+  CLEANING
+  ELECTRICAL
+  ELEVATOR
+  SPARE_PARTS
+  PLUMBING
+  GARDENING
+  SECURITY
+  PEST_CONTROL
+}
+
+enum PriceVerdict {
+  FAIR
+  OVERPRICED
+  BELOW_MARKET
+}
+
+model MaintenanceReading {
+  id          String      @id @default(cuid())
+  buildingId  String
+  building    Building    @relation(fields: [buildingId], references: [id])
+  readingType ReadingType
+  value       Float
+  unit        String
+  recordedAt  DateTime    @default(now())
+  notes       String?
+}
+
+enum ReadingType {
+  ELECTRICITY_CONSUMPTION
+  WATER_CONSUMPTION
+  ELEVATOR_FAULT_COUNT
+  ELEVATOR_CYCLES
+  GENERATOR_RUNTIME
+}
+
+model MaintenanceAlert {
+  id                   String        @id @default(cuid())
+  buildingId           String
+  building             Building      @relation(fields: [buildingId], references: [id])
+  alertSystem          String
+  severity             AlertSeverity
+  title                String
+  description          String
+  recommendedAction    String
+  estimatedUrgencyDays Int?
+  acknowledged         Boolean       @default(false)
+  acknowledgedAt       DateTime?
+  resolvedAt           DateTime?
+  createdAt            DateTime      @default(now())
+}
+
+enum AlertSeverity {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model RegulationQuery {
+  id            String   @id @default(cuid())
+  question      String
+  answer        String
+  regulationRef String?
+  createdAt     DateTime @default(now())
+}
+
+model ChatConversation {
+  id         String    @id @default(cuid())
+  buildingId String?
+  building   Building? @relation(fields: [buildingId], references: [id])
+  title      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  messages ChatMessage[]
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id])
+  role           MessageRole
+  content        String
+  createdAt      DateTime         @default(now())
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
